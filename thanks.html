@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Message sent | Elmstead theme support</title>
+<meta name="description" content="Your support message was sent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Jost:wght@400;500&display=swap">
+<style>
+:root{--bg:#F6F2EC;--surface:#ECE5DA;--text:#1F1D1A;--muted:#6B655C;--accent:#8F4C31;--border:#CFC6B8}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:2rem}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 Jost,"Segoe UI",system-ui,sans-serif}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
+a{color:var(--accent);text-underline-offset:3px}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.top{display:flex;flex-wrap:wrap;gap:.5rem 2rem;align-items:center;justify-content:space-between;padding:1.1rem clamp(1.25rem,4vw,3rem);border-bottom:1px solid var(--border)}
+.brand{font:500 1.8rem/1 "Cormorant Garamond",Georgia,serif;color:inherit;text-decoration:none}
+.top nav{display:flex;gap:1.5rem}.top nav a{color:inherit;text-decoration:none;padding:.4rem 0;border-bottom:1px solid transparent}.top nav a:hover,.top nav a[aria-current]{border-color:currentColor}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(2rem,5vw,5rem);max-width:1180px;margin:0 auto;padding:2.5rem clamp(1.25rem,4vw,3rem) 5rem}
+.toc{position:sticky;top:2rem;align-self:start;font-size:.95rem}.toc p{margin:1.4rem 0 .3rem;color:var(--muted);font-size:.85rem}.toc a{display:block;padding:.28rem 0;color:inherit;text-decoration:none}.toc a:hover{color:var(--accent)}
+.doc section{padding-bottom:2.5rem;margin-bottom:2.5rem;border-bottom:1px solid var(--border)}.doc section:last-child{border:0;margin:0}
+.doc h1,.doc h2.page{font-size:clamp(2.2rem,4vw,3rem);margin:0 0 1rem}.doc h2{font-size:1.8rem;margin:2.2rem 0 .6rem}.doc h3{font-size:1.35rem;margin:1.6rem 0 .4rem}
+.doc p,.doc li{max-width:68ch;overflow-wrap:break-word}.doc li{margin:.3rem 0}.table{overflow-x:auto;margin:1rem 0}table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{text-align:left;vertical-align:top;padding:.65rem .8rem;border-bottom:1px solid var(--border)}th{font-weight:500;background:var(--surface)}
+code{font:.88em ui-monospace,Consolas,monospace;background:var(--surface);padding:.1em .35em;border-radius:3px;overflow-wrap:anywhere}
+.narrow{max-width:720px;margin:0 auto;padding:3.5rem 1.25rem 5rem}.narrow h1{font-size:clamp(2.6rem,6vw,3.8rem);margin:0 0 .8rem}.lead{color:var(--muted);font-size:1.1rem;margin:0 0 2.5rem}
+form{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}form>*{grid-column:1/-1}.half{grid-column:auto}label{display:block;font-weight:500;margin-bottom:.4rem}.hint{display:block;color:var(--muted);font-size:.92rem;font-weight:400;margin:.4rem 0 0}
+input,textarea{width:100%;font:inherit;color:inherit;background:#fff;border:1px solid #8A8276;border-radius:0;padding:.8rem .9rem}textarea{min-height:11rem;resize:vertical}input::placeholder{color:#6B655C;opacity:1}
+button,.button{display:inline-block;justify-self:start;font:500 1rem/1 Jost,"Segoe UI",sans-serif;color:var(--bg);background:var(--text);border:1px solid var(--text);padding:1.1rem 2rem;cursor:pointer;text-decoration:none}button:hover,.button:hover{background:var(--accent);border-color:var(--accent)}button[disabled]{opacity:.55;cursor:default}
+.error{margin:0;padding:.9rem 1rem;border:1px solid #A3301F;color:#8A2415;background:#fff}.trap{position:absolute;left:-9999px}[hidden]{display:none!important}
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}.toc{position:static;border-bottom:1px solid var(--border);padding-bottom:1.5rem}}
+@media(max-width:560px){.half{grid-column:1/-1}.top nav{gap:1.1rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html">Elmstead</a>
+<nav aria-label="Main"><a href="index.html">Documentation</a><a href="support.html" aria-current="page">Support</a></nav></header>
+<main class="narrow"><h1>Message sent</h1><p class="lead">We'll reply to your email within two business days. A confirmation email is on its way to your inbox.</p><a class="button" href="index.html">Back to the documentation</a></main>
+</body>
+</html>

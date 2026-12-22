@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elmstead theme documentation</title>
+<meta name="description" content="How to install, set up and customize the Elmstead theme for Shopify.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Jost:wght@400;500&display=swap">
+<style>
+:root{--bg:#F6F2EC;--surface:#ECE5DA;--text:#1F1D1A;--muted:#6B655C;--accent:#8F4C31;--border:#CFC6B8}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:2rem}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 Jost,"Segoe UI",system-ui,sans-serif}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
+a{color:var(--accent);text-underline-offset:3px}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.top{display:flex;flex-wrap:wrap;gap:.5rem 2rem;align-items:center;justify-content:space-between;padding:1.1rem clamp(1.25rem,4vw,3rem);border-bottom:1px solid var(--border)}
+.brand{font:500 1.8rem/1 "Cormorant Garamond",Georgia,serif;color:inherit;text-decoration:none}
+.top nav{display:flex;gap:1.5rem}.top nav a{color:inherit;text-decoration:none;padding:.4rem 0;border-bottom:1px solid transparent}.top nav a:hover,.top nav a[aria-current]{border-color:currentColor}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(2rem,5vw,5rem);max-width:1180px;margin:0 auto;padding:2.5rem clamp(1.25rem,4vw,3rem) 5rem}
+.toc{position:sticky;top:2rem;align-self:start;font-size:.95rem}.toc p{margin:1.4rem 0 .3rem;color:var(--muted);font-size:.85rem}.toc a{display:block;padding:.28rem 0;color:inherit;text-decoration:none}.toc a:hover{color:var(--accent)}
+.doc section{padding-bottom:2.5rem;margin-bottom:2.5rem;border-bottom:1px solid var(--border)}.doc section:last-child{border:0;margin:0}
+.doc h1,.doc h2.page{font-size:clamp(2.2rem,4vw,3rem);margin:0 0 1rem}.doc h2{font-size:1.8rem;margin:2.2rem 0 .6rem}.doc h3{font-size:1.35rem;margin:1.6rem 0 .4rem}
+.doc p,.doc li{max-width:68ch;overflow-wrap:break-word}.doc li{margin:.3rem 0}.table{overflow-x:auto;margin:1rem 0}table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{text-align:left;vertical-align:top;padding:.65rem .8rem;border-bottom:1px solid var(--border)}th{font-weight:500;background:var(--surface)}
+code{font:.88em ui-monospace,Consolas,monospace;background:var(--surface);padding:.1em .35em;border-radius:3px;overflow-wrap:anywhere}
+.narrow{max-width:720px;margin:0 auto;padding:3.5rem 1.25rem 5rem}.narrow h1{font-size:clamp(2.6rem,6vw,3.8rem);margin:0 0 .8rem}.lead{color:var(--muted);font-size:1.1rem;margin:0 0 2.5rem}
+form{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}form>*{grid-column:1/-1}.half{grid-column:auto}label{display:block;font-weight:500;margin-bottom:.4rem}.hint{display:block;color:var(--muted);font-size:.92rem;font-weight:400;margin:.4rem 0 0}
+input,textarea{width:100%;font:inherit;color:inherit;background:#fff;border:1px solid #8A8276;border-radius:0;padding:.8rem .9rem}textarea{min-height:11rem;resize:vertical}input::placeholder{color:#6B655C;opacity:1}
+button,.button{display:inline-block;justify-self:start;font:500 1rem/1 Jost,"Segoe UI",sans-serif;color:var(--bg);background:var(--text);border:1px solid var(--text);padding:1.1rem 2rem;cursor:pointer;text-decoration:none}button:hover,.button:hover{background:var(--accent);border-color:var(--accent)}button[disabled]{opacity:.55;cursor:default}
+.error{margin:0;padding:.9rem 1rem;border:1px solid #A3301F;color:#8A2415;background:#fff}.trap{position:absolute;left:-9999px}[hidden]{display:none!important}
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}.toc{position:static;border-bottom:1px solid var(--border);padding-bottom:1.5rem}}
+@media(max-width:560px){.half{grid-column:1/-1}.top nav{gap:1.1rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html">Elmstead</a>
+<nav aria-label="Main"><a href="index.html" aria-current="page">Documentation</a><a href="support.html">Support</a></nav></header>
+<div class="layout"><nav class="toc" aria-label="Contents"><a href="#welcome">Welcome to Elmstead</a><p>Getting started</p><a href="#install">Install Elmstead</a><a href="#store-setup">Set up your store for Elmstead</a><a href="#metafields">Product metafields</a><p>Theme settings</p><a href="#theme-settings">Theme settings</a><p>Sections</p><a href="#header-and-footer">Header and footer</a><a href="#home-page">Home page sections</a><a href="#product-page">Product page</a><a href="#collection-and-search">Collection and search pages</a><a href="#cart">Cart</a><a href="#blog-and-pages">Blog, pages and contact</a><p>Help</p><a href="#faq">FAQ</a><a href="#support">Get support</a></nav><main class="doc"><section id="welcome">
+<h1>Welcome to Elmstead</h1>
+<p>Elmstead is a Shopify theme for furniture, home decor and lifestyle brands. It is built for large, considered products: calm layouts, generous photography, detailed product pages with dimensions and materials, and a cart that helps customers add the pieces that go together.</p>
+<p>This guide explains every setting and section in the theme. Setting names in this guide match the names you see in the theme editor.</p>
+<h2>What&#39;s included</h2>
+<ul>
+<li><strong>Home page sections:</strong> hero slideshow, image banner, bento grid, collection list, featured collection with tabs, shop the look, before and after slider, stats, timeline, testimonials, logos and press, scrolling text, video, newsletter and more.</li>
+<li><strong>Product page:</strong> a gallery with video and 3D models, color swatches, delivery and pickup estimates, dimensions with a cm and inch toggle, complementary products, a sticky add-to-cart bar, and reviews.</li>
+<li><strong>Collection and search:</strong> filters by availability, price, product type, vendor and variant options, sorting, a grid layout toggle, and promotion cards inside the product grid.</li>
+<li><strong>Cart:</strong> cart drawer or cart page, free delivery progress bar, product suggestions, order notes, discounts and subscriptions.</li>
+<li><strong>Store-wide:</strong> predictive search, mega menus with images, country and language selectors, animations you can turn off, and support for apps through app blocks.</li>
+</ul>
+<h2>Where to start</h2>
+<ol>
+<li><a href="#install">Install Elmstead</a></li>
+<li><a href="#store-setup">Set up your store for Elmstead</a></li>
+<li><a href="#theme-settings">Adjust the theme settings</a></li>
+<li>Build your pages with the <a href="#home-page">home page sections</a></li>
+</ol>
+<p>If you get stuck, read the <a href="#faq">FAQ</a> or <a href="#support">contact support</a>.</p>
+</section>
+<section id="install">
+<h2 class="page">Install Elmstead</h2>
+<h3>Add the theme to your store</h3>
+<ol>
+<li>In Shopify admin, go to <strong>Online Store &gt; Themes</strong>.</li>
+<li>Find Elmstead in the Shopify Theme Store and select <strong>Try theme</strong> or <strong>Buy theme</strong>.</li>
+<li>Elmstead is added to your theme library. It isn&#39;t visible to customers until you publish it.</li>
+</ol>
+<h3>Preview and customize before publishing</h3>
+<ol>
+<li>In your theme library, find Elmstead and select <strong>Customize</strong>.</li>
+<li>Work through the <a href="#theme-settings">theme settings</a> first: logo, colors and fonts. These affect every page.</li>
+<li>Then edit each page type with the page selector at the top of the theme editor: home page, products, collections, cart, blog and pages.</li>
+</ol>
+<p>Photos from the Elmstead demo store are not included when you install the theme. Sections show placeholder images until you add your own.</p>
+<h3>Publish</h3>
+<p>When you&#39;re ready, go to <strong>Online Store &gt; Themes</strong>, find Elmstead and select <strong>Publish</strong>.</p>
+<h3>Before you edit code</h3>
+<p>If you plan to edit the theme code, duplicate the theme first: in your theme library, select <strong>…</strong> &gt; <strong>Duplicate</strong>. Theme updates can&#39;t be applied automatically to themes with edited code, and support doesn&#39;t cover custom code. For larger changes, we recommend hiring a <a href="https://www.shopify.com/partners/directory">Shopify Partner</a>.</p>
+<h3>Update the theme</h3>
+<p>When a new version of Elmstead is released, Shopify shows an update notice in your theme library. Updating adds a new copy of the theme with your settings carried over, so you can check it before publishing.</p>
+</section>
+<section id="store-setup">
+<h2 class="page">Set up your store for Elmstead</h2>
+<p>These steps make the theme look its best. None of them are required.</p>
+<h3>Menus</h3>
+<p>Elmstead uses three menus. Create them in <strong>Online Store &gt; Navigation</strong>.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Menu</th>
+<th>Used for</th>
+<th>Set in</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Main menu</td>
+<td>The header navigation. Nested items become dropdowns or mega menus.</td>
+<td><strong>Header &gt; Main menu</strong></td>
+</tr>
+<tr>
+<td>Footer menu</td>
+<td>Links in the footer, such as FAQ, delivery and returns.</td>
+<td><strong>Footer &gt; Footer menu</strong> block</td>
+</tr>
+<tr>
+<td>A second footer menu (optional)</td>
+<td>A shop column in the footer.</td>
+<td>Another <strong>Footer menu</strong> block in the footer</td>
+</tr>
+</tbody></table>
+</div><p>To show images in a mega menu, link menu items to collections. Elmstead uses each collection&#39;s image. You can also add <strong>Mega menu promo</strong> blocks to the header.</p>
+<h3>Collections</h3>
+<ul>
+<li>Give every collection an image. It&#39;s used in the collection list, the mega menu and the collection page banner.</li>
+<li>Write a short description. It&#39;s shown under the collection title.</li>
+</ul>
+<h3>Products</h3>
+<ul>
+<li>Upload all product images, and add variant images so the gallery switches when a customer picks an option.</li>
+<li>Use consistent option names, such as <strong>Color</strong>, <strong>Wood</strong> or <strong>Upholstery</strong>. Options listed in <strong>Theme settings &gt; Color swatches</strong> show as swatches.</li>
+<li>Tag products <code>new</code> to show a New badge, or <code>made-to-order</code> to show a Made to order badge.</li>
+<li>For dimensions, materials and delivery estimates, add the <a href="#metafields">product metafields</a>.</li>
+</ul>
+<h3>Filters</h3>
+<p>Filters on collection and search pages come from the free Shopify <strong>Search &amp; Discovery</strong> app. Install it, then choose which filters to show: availability, price, product type, vendor and variant options.</p>
+<h3>Product reviews</h3>
+<p>The <strong>Product reviews</strong> section reads Shopify&#39;s standard rating metafields (<code>reviews.rating</code> and <code>reviews.rating_count</code>), which most review apps fill in. You can also add a review app&#39;s block to the section.</p>
+<h3>Gift cards</h3>
+<p>To sell gift cards, go to <strong>Products &gt; Gift cards</strong> and add a gift card product. Elmstead shows a recipient form on gift card products, so customers can send the card by email on a date they choose.</p>
+</section>
+<section id="metafields">
+<h2 class="page">Product metafields</h2>
+<p>Metafields let you add details to each product that the theme shows automatically. Create them in <strong>Settings &gt; Custom data &gt; Products</strong>, using the namespace and key below. Every metafield is optional: when one is empty, the theme uses the matching section or block setting instead.</p>
+<h3>Product details</h3>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Namespace and key</th>
+<th>Type</th>
+<th>Shown in</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Subtitle</td>
+<td><code>custom.subtitle</code></td>
+<td>Single line text</td>
+<td>Product cards (when <strong>Show material line</strong> is on) and <strong>Shop the look</strong></td>
+</tr>
+<tr>
+<td>Short description</td>
+<td><code>custom.short_description</code></td>
+<td>Multi-line text</td>
+<td><strong>Short description</strong> block on the product page</td>
+</tr>
+<tr>
+<td>Materials</td>
+<td><code>custom.materials</code></td>
+<td>List of single line text</td>
+<td><strong>Image with list</strong> on product pages. Write each item as <code>Title | description</code>.</td>
+</tr>
+<tr>
+<td>Material image</td>
+<td><code>custom.material_image</code></td>
+<td>File (image)</td>
+<td><strong>Image with list</strong> on product pages</td>
+</tr>
+</tbody></table>
+</div><h3>Dimensions</h3>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Namespace and key</th>
+<th>Type</th>
+<th>Shown in</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Width (cm)</td>
+<td><code>custom.width_cm</code></td>
+<td>Integer</td>
+<td><strong>Product dimensions</strong> section</td>
+</tr>
+<tr>
+<td>Depth (cm)</td>
+<td><code>custom.depth_cm</code></td>
+<td>Integer</td>
+<td><strong>Product dimensions</strong> section</td>
+</tr>
+<tr>
+<td>Height (cm)</td>
+<td><code>custom.height_cm</code></td>
+<td>Integer</td>
+<td><strong>Product dimensions</strong> section</td>
+</tr>
+<tr>
+<td>Seat height (cm)</td>
+<td><code>custom.seat_height_cm</code></td>
+<td>Integer</td>
+<td><strong>Product dimensions</strong> section</td>
+</tr>
+<tr>
+<td>Dimension image</td>
+<td><code>custom.dimension_image</code></td>
+<td>File (image)</td>
+<td>Replaces the drawn diagram in <strong>Product dimensions</strong></td>
+</tr>
+<tr>
+<td>Dimensions note</td>
+<td><code>custom.dimensions_note</code></td>
+<td>Multi-line text</td>
+<td><strong>Product dimensions</strong> section</td>
+</tr>
+<tr>
+<td>Spec sheet</td>
+<td><code>custom.spec_sheet</code></td>
+<td>File</td>
+<td>A download link in <strong>Product dimensions</strong></td>
+</tr>
+<tr>
+<td>Dimensions text</td>
+<td><code>custom.dimensions_text</code></td>
+<td>Multi-line text</td>
+<td><strong>Dimensions</strong> block on the product page</td>
+</tr>
+</tbody></table>
+</div><p>Enter dimensions in centimeters. Customers can switch between cm and inches.</p>
+<h3>Delivery</h3>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Namespace and key</th>
+<th>Type</th>
+<th>Shown in</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Lead time, minimum days</td>
+<td><code>custom.lead_time_min</code></td>
+<td>Integer</td>
+<td><strong>Delivery and pickup</strong> block</td>
+</tr>
+<tr>
+<td>Lead time, maximum days</td>
+<td><code>custom.lead_time_max</code></td>
+<td>Integer</td>
+<td><strong>Delivery and pickup</strong> block</td>
+</tr>
+</tbody></table>
+</div><p>The block turns these into an estimated delivery window. Write <code>[dates]</code> in the block text where the dates should appear.</p>
+<h3>Reviews</h3>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Namespace and key</th>
+<th>Type</th>
+<th>Shown in</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Product rating</td>
+<td><code>reviews.rating</code></td>
+<td>Rating</td>
+<td>Product page and <strong>Product reviews</strong></td>
+</tr>
+<tr>
+<td>Product rating count</td>
+<td><code>reviews.rating_count</code></td>
+<td>Integer</td>
+<td>Product page and <strong>Product reviews</strong></td>
+</tr>
+<tr>
+<td>Rating distribution</td>
+<td><code>custom.rating_distribution</code></td>
+<td>Single line text</td>
+<td><strong>Product reviews</strong>. Counts for 5, 4, 3, 2 and 1 stars, for example <code>115,10,3,0,0</code>.</td>
+</tr>
+</tbody></table>
+</div><h3>Collections</h3>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Namespace and key</th>
+<th>Type</th>
+<th>Shown in</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sub-collections</td>
+<td><code>custom.subcollections</code></td>
+<td>List of collections</td>
+<td>Links shown as pills under the collection title. You can use a menu instead with <strong>Sub-collection navigation</strong>.</td>
+</tr>
+</tbody></table>
+</div></section>
+<section id="theme-settings">
+<h2 class="page">Theme settings</h2>
+<p>Theme settings apply to every page. In the theme editor, select the gear icon (<strong>Theme settings</strong>) in the left sidebar.</p>
+<h3>Logo and favicon</h3>
+<ul>
+<li><strong>Logo:</strong> your logo image. Logo size and the header layout are set in the <strong>Header</strong> section. Without a logo, the header shows your store name in the heading font.</li>
+<li><strong>Favicon:</strong> the small icon in browser tabs. Displayed at 32 x 32px.</li>
+</ul>
+<h3>Colors</h3>
+<p>Elmstead uses <strong>color schemes</strong>. A color scheme is a set of colors (background, surface, text, muted text, accent, borders, primary button and primary button label) that you apply to a section in one step. The theme comes with five schemes. Edit them here, then pick a scheme in each section&#39;s <strong>Color scheme</strong> setting.</p>
+<ul>
+<li><strong>Sale badge:</strong> the color of the &quot;Sale&quot; badge on product cards and product pages.</li>
+<li><strong>New badge:</strong> the color of the &quot;New&quot; badge.</li>
+</ul>
+<p>Tip: keep enough contrast between text and background so your store is easy to read. A contrast ratio of 4.5:1 or more is recommended.</p>
+<h3>Typography</h3>
+<ul>
+<li><strong>Heading font</strong> and <strong>Body font:</strong> choose from Shopify&#39;s font library.</li>
+<li><strong>Heading size</strong> (80 to 130%) and <strong>Body size</strong> (90 to 120%): scale all headings or all body text at once.</li>
+</ul>
+<h3>Layout</h3>
+<ul>
+<li><strong>Page width:</strong> the maximum width of page content, from 1200 to 1800px.</li>
+<li><strong>Space between sections:</strong> the vertical space between sections, from 0 to 160px.</li>
+</ul>
+<h3>Animations</h3>
+<ul>
+<li><strong>Reveal sections on scroll:</strong> sections fade in as customers scroll down the page.</li>
+<li><strong>Page load intro:</strong> a short animation when the store first loads.</li>
+<li><strong>Soft page transitions:</strong> pages fade when customers move between them.</li>
+<li><strong>Product image hover:</strong> what happens when customers hover a product card: <strong>None</strong>, <strong>Slow zoom</strong>, or <strong>Show second image</strong>.</li>
+</ul>
+<p>Animations are turned off automatically for customers who have asked their device to reduce motion.</p>
+<h3>Product cards</h3>
+<ul>
+<li><strong>Image ratio:</strong> <strong>Portrait 4:5</strong>, <strong>Square</strong>, or <strong>Tall 2:3</strong>.</li>
+<li><strong>Show vendor</strong></li>
+<li><strong>Show color swatches:</strong> shows swatches under the product title for options listed in <strong>Color swatches</strong>.</li>
+<li><strong>Show material line:</strong> uses the product subtitle metafield (<code>custom.subtitle</code>) when available. See <a href="#metafields">product metafields</a>.</li>
+<li><strong>Enable quick add:</strong> adds an add-to-cart button to product cards.</li>
+</ul>
+<h3>Color swatches</h3>
+<ul>
+<li><strong>Options shown as swatches:</strong> comma-separated option names, for example <code>Color, Wood, Upholstery</code>.</li>
+<li><strong>Swatch colors:</strong> one per line, in the format <code>Value name: #hex</code>. Example: <code>Smoked oak: #6B5440</code>.</li>
+</ul>
+<p>If you set swatch colors or images for an option in Shopify admin (the product category&#39;s color option), Elmstead uses those first.</p>
+<h3>Cart</h3>
+<ul>
+<li><strong>Cart type:</strong> <strong>Drawer</strong> opens a side panel when a product is added. <strong>Page</strong> goes to the cart page.</li>
+<li><strong>Free delivery threshold:</strong> shows a progress bar toward free delivery. Set to 0 to hide the progress bar. In store currency.</li>
+<li><strong>Show &quot;Pairs well with&quot; products in cart drawer</strong></li>
+<li><strong>Cart upsell collection:</strong> leave empty to suggest products from your whole catalog.</li>
+<li><strong>Upsell products to show:</strong> 2 to 10.</li>
+<li><strong>Show payment icons in cart drawer</strong></li>
+<li><strong>Enable order note:</strong> lets customers add a note to their order.</li>
+<li><strong>Show back-to-top button</strong></li>
+</ul>
+<h3>Social media</h3>
+<p>Add the full link to your profile for <strong>Instagram</strong>, <strong>Pinterest</strong>, <strong>Facebook</strong>, <strong>TikTok</strong> and <strong>YouTube</strong>. Icons appear in the footer for every link you add.</p>
+<h3>Search</h3>
+<ul>
+<li><strong>Enable search suggestions:</strong> shows products, collections, pages and articles as customers type in the search bar.</li>
+</ul>
+<h3>Currency format</h3>
+<ul>
+<li><strong>Show currency codes:</strong> shows prices with the currency code, for example &quot;$1,240.00 USD&quot;. Useful when you sell in more than one currency.</li>
+</ul>
+</section>
+<section id="header-and-footer">
+<h2 class="page">Header and footer</h2>
+<p>The announcement bar, header and footer appear on every page. Edit them from any page in the theme editor.</p>
+<h3>Announcement bar</h3>
+<p>Add an <strong>Announcement</strong> block for each message.</p>
+<ul>
+<li><strong>Style:</strong> <strong>Rotating messages</strong> shows one message at a time. <strong>Scrolling marquee</strong> scrolls all messages across the bar.</li>
+<li><strong>Change message every:</strong> 3 to 12 seconds, for rotating messages.</li>
+<li><strong>Show arrows:</strong> lets customers move between messages.</li>
+<li><strong>Loop duration:</strong> 10 to 80 seconds, for the scrolling marquee.</li>
+<li><strong>Separator:</strong> the symbol between messages in the marquee.</li>
+</ul>
+<h3>Header</h3>
+<h4>Layout</h4>
+<ul>
+<li><strong>Main menu:</strong> the menu shown in the header. Defaults to your main menu.</li>
+<li><strong>Desktop layout:</strong> <strong>Menu left, logo center</strong>, <strong>Logo left, menu center</strong>, <strong>Logo left, menu beside logo</strong>, <strong>Logo left, menu right</strong>, or <strong>Logo center, menu below</strong>.</li>
+<li><strong>Mobile layout:</strong> <strong>Menu left, logo center</strong> or <strong>Logo left, menu right</strong>.</li>
+<li><strong>Height on desktop</strong> and <strong>Height on mobile</strong></li>
+<li><strong>Sticky header:</strong> <strong>None</strong>, <strong>On scroll up</strong> (the header returns when customers scroll up), or <strong>Always</strong>.</li>
+<li><strong>Frosted glass when scrolled:</strong> blurs the page behind a sticky header.</li>
+<li><strong>Show divider:</strong> a thin line under the header.</li>
+</ul>
+<h4>Transparent header</h4>
+<ul>
+<li><strong>Show over first section:</strong> <strong>Never</strong>, <strong>Home page only</strong>, or <strong>All pages</strong>. The header sits over the first section, such as a slideshow, until customers scroll.</li>
+<li><strong>Text and icons when transparent:</strong> the color used over the image.</li>
+<li><strong>Logo when transparent:</strong> an optional light version of your logo.</li>
+</ul>
+<h4>Logo and menu</h4>
+<ul>
+<li><strong>Logo width on desktop</strong> and <strong>Logo width on mobile</strong></li>
+<li><strong>Store name size on desktop</strong> and <strong>Store name size on mobile:</strong> used when you don&#39;t have a logo image.</li>
+<li><strong>Menu style:</strong> <strong>Uppercase</strong>, <strong>Regular</strong>, or <strong>Heading font</strong>.</li>
+<li><strong>Menu text size</strong> and <strong>Space between links</strong></li>
+<li><strong>Open dropdowns on hover:</strong> when off, dropdowns open on click.</li>
+<li><strong>Dropdown style:</strong> <strong>Image preview</strong> shows the collection image as customers hover each link. <strong>Image cards</strong> shows each link as a card with an image. <strong>Simple list</strong> shows text links only.</li>
+<li><strong>Mega menu promo</strong> blocks add a promotional image with a link to a dropdown.</li>
+</ul>
+<h4>Search, account and cart</h4>
+<ul>
+<li><strong>Show search</strong> and <strong>Search style on desktop</strong> (<strong>Icon</strong> or <strong>Search field</strong>)</li>
+<li><strong>Popular searches heading</strong> and <strong>Popular searches:</strong> comma-separated search terms shown when the search panel opens.</li>
+<li><strong>Quick links menu:</strong> links shown in the search panel.</li>
+<li><strong>Show account icon:</strong> customer accounts must be enabled in <strong>Settings &gt; Customer accounts</strong>.</li>
+<li><strong>Customer account menu:</strong> links shown in the account sheet, such as Orders and Profile.</li>
+<li><strong>Cart icon:</strong> <strong>Bag</strong>, <strong>Cart</strong>, or <strong>Basket</strong>.</li>
+<li><strong>Cart count:</strong> <strong>Number</strong> or <strong>Bubble</strong>.</li>
+</ul>
+<h3>Footer</h3>
+<h4>Footer settings</h4>
+<ul>
+<li><strong>Show country/region selector</strong> and <strong>Show language selector:</strong> let customers change currency and language. Add countries in <strong>Settings &gt; Markets</strong> and languages in <strong>Settings &gt; Languages</strong>.</li>
+<li><strong>Show payment icons</strong></li>
+<li><strong>Show policy links:</strong> links to the policies you&#39;ve added in <strong>Settings &gt; Policies</strong>.</li>
+<li><strong>Show large brand name:</strong> fills the full width above the bottom bar, with a letter-by-letter reveal.</li>
+<li><strong>Brand name text:</strong> leave empty to use the store name.</li>
+<li><strong>Brand name width</strong></li>
+</ul>
+<h4>Footer blocks</h4>
+<ul>
+<li><strong>Brand:</strong> your logo or store name, a short description and social media icons.</li>
+<li><strong>Footer menu:</strong> a heading and a menu. Add more than one for several columns.</li>
+<li><strong>Newsletter:</strong> a signup form. Signups are saved as customers in Shopify admin with email marketing consent.</li>
+</ul>
+<p>The footer also shows the &quot;Follow on Shop&quot; button when your store is connected to the Shop app.</p>
+</section>
+<section id="home-page">
+<h2 class="page">Home page sections</h2>
+<p>You can add these sections to the home page and to any other page that uses sections. In the theme editor, select <strong>Add section</strong> and pick one.</p>
+<p>Most sections share the same style settings at the bottom: <strong>Color scheme</strong>, <strong>Top padding</strong> and <strong>Bottom padding</strong> (with separate values on mobile), <strong>Content width</strong>, heading and text sizes, optional background color, gradient or image, <strong>Hide on mobile</strong>, <strong>Hide on desktop</strong> and <strong>Animate on scroll</strong>.</p>
+<h3>Hero slideshow</h3>
+<p>Full-screen slides with a heading, text and buttons. Add a <strong>Slide</strong> block for each slide.</p>
+<ul>
+<li><strong>Height on desktop</strong> and <strong>Height on mobile:</strong> <strong>Fit screen</strong>, <strong>Large</strong>, <strong>Medium</strong>, or <strong>Small</strong>.</li>
+<li><strong>Frame:</strong> <strong>Full width</strong> or <strong>Inset with rounded corners</strong>.</li>
+<li><strong>Use the first heading as the main page heading (H1):</strong> recommended when the logo is an image. Only applies when this is the first section.</li>
+<li><strong>Transition:</strong> <strong>Crossfade</strong>, <strong>Curtain wipe</strong>, or <strong>Zoom</strong>.</li>
+<li><strong>Slow zoom on images</strong></li>
+<li><strong>Auto-rotate slides</strong> and <strong>Change slides every</strong> (4 to 12 seconds)</li>
+<li><strong>Slide navigation:</strong> <strong>Progress with headings</strong>, <strong>Progress with numbers</strong>, <strong>Lines</strong>, or <strong>None</strong>.</li>
+<li><strong>Show arrows on desktop</strong> and <strong>Show scroll indicator on desktop</strong></li>
+<li><strong>Slideshow description:</strong> read aloud by screen readers.</li>
+</ul>
+<h3>Image banner</h3>
+<p>One large image or a background video with text. Choose a separate <strong>Mobile image</strong> if you need a different crop on phones. <strong>Scroll effect</strong> adds a gentle parallax. <strong>Show text on a panel</strong> places the text on a solid panel for easier reading.</p>
+<h3>Bento grid</h3>
+<p>A grid of tiles in different sizes. Add <strong>Image tile</strong>, <strong>Collection tile</strong>, <strong>Product tile</strong>, <strong>Video tile</strong> and <strong>Text tile</strong> blocks. Set <strong>Row height on desktop</strong>, <strong>Row height on mobile</strong>, <strong>Spacing between tiles</strong> and <strong>Corner radius</strong>.</p>
+<h3>Collection list</h3>
+<p>Shows collections as image cards. Add a <strong>Collection</strong> block for each one. <strong>Desktop layout</strong> sets the grid style, <strong>Show product count</strong> adds the number of products, and <strong>Swipe on mobile</strong> turns the list into a carousel on phones.</p>
+<h3>Featured collection</h3>
+<p>Shows products from a collection. Add <strong>Collection tab</strong> blocks to let customers switch between collections, such as New arrivals and Bestsellers.</p>
+<h3>Featured product</h3>
+<p>Shows one product with its gallery and buy buttons, so customers can buy without leaving the page. Blocks: <strong>Eyebrow</strong>, <strong>Title</strong>, <strong>Price</strong>, <strong>Description</strong>, <strong>Variant picker</strong>, <strong>Buy buttons</strong>, <strong>Link to product</strong>, <strong>Custom Liquid</strong> and app blocks.</p>
+<h3>Shop the look</h3>
+<p>A room photo with <strong>Hotspot</strong> blocks. Each hotspot links to a product. Customers can add each piece, or every piece at once with the <strong>Show &quot;Add the look&quot; button</strong> setting.</p>
+<h3>Before / after</h3>
+<p>Two images with a slider that customers drag to compare. Set the <strong>Before image</strong>, <strong>After image</strong>, labels and <strong>Starting position</strong>.</p>
+<h3>Image with text</h3>
+<p>An image with a heading, text and a link. Add <strong>Statistic</strong> blocks to show numbers under the text.</p>
+<h3>Image with list</h3>
+<p>An image with a numbered list. Add an <strong>Item</strong> block for each point. On product pages, the list can read the product&#39;s materials metafield. See <a href="#metafields">product metafields</a>.</p>
+<h3>Features / promises</h3>
+<p>Short promises with icons, such as free delivery or a warranty. Add a <strong>Feature</strong> block for each one.</p>
+<h3>Stats</h3>
+<p>Large numbers that count up as they come into view. Add a <strong>Number</strong> block for each.</p>
+<h3>Values</h3>
+<p>Your brand values as cards. Add a <strong>Value</strong> block for each.</p>
+<h3>Timeline / process</h3>
+<p>Steps or milestones with images. Add a <strong>Step</strong> block for each.</p>
+<h3>Testimonials</h3>
+<p>Customer quotes with star ratings. Add <strong>Testimonial</strong> blocks, and <strong>Press logo</strong> blocks for publications that have featured you.</p>
+<h3>Logos / press</h3>
+<p>A row of logos, with optional press quotes. <strong>Scroll logos continuously</strong> turns the row into a moving band.</p>
+<h3>Rich text</h3>
+<p>A heading, text and button in any order. Blocks: <strong>Eyebrow</strong>, <strong>Heading</strong>, <strong>Text</strong> and <strong>Button</strong>. <strong>Heading animation</strong> reveals the heading word by word.</p>
+<h3>Scrolling text</h3>
+<p>Large text that scrolls across the screen. Add a <strong>Text</strong> block for each phrase.</p>
+<h3>Video</h3>
+<p>A Shopify-hosted video, or a YouTube or Vimeo link, with an optional cover image.</p>
+<h3>Promotion countdown</h3>
+<p>A promotion with a countdown to a date and time you set, and an optional discount code customers can copy. Turn on <strong>Hide section when the timer ends</strong> to remove it automatically.</p>
+<h3>Blog posts</h3>
+<p>Shows the latest posts from a blog.</p>
+<h3>Newsletter</h3>
+<p>An email signup form with a heading and text.</p>
+<h3>Story intro, page banner, contact form and FAQ</h3>
+<p>These sections are designed for inner pages. See <a href="#blog-and-pages">Blog, pages and contact</a>.</p>
+<h3>Recently viewed</h3>
+<p>Shows the products a customer viewed recently on this device.</p>
+<h3>Custom Liquid</h3>
+<p>Add your own Liquid, HTML or app code. Only use code from sources you trust.</p>
+<h3>Apps</h3>
+<p>Adds blocks from apps you&#39;ve installed.</p>
+</section>
+<section id="product-page">
+<h2 class="page">Product page</h2>
+<p>To edit the product page, open the theme editor and choose <strong>Products &gt; Default product</strong> from the page selector at the top.</p>
+<h3>Product information section</h3>
+<h4>Gallery</h4>
+<ul>
+<li><strong>Desktop media width:</strong> how much of the page the gallery uses.</li>
+<li><strong>Desktop gallery:</strong> <strong>Editorial grid</strong>, <strong>Stacked</strong>, or <strong>Slideshow with thumbnails</strong>.</li>
+<li><strong>Show thumbnails</strong>, <strong>Thumbnail position</strong> and <strong>Visible thumbnails</strong></li>
+<li><strong>Show arrows on main image</strong></li>
+<li><strong>Image ratio:</strong> <strong>Portrait</strong>, <strong>Square</strong>, <strong>Landscape</strong>, or <strong>Tall</strong>.</li>
+<li><strong>Image fit:</strong> <strong>Fill frame (crop)</strong> or <strong>Show full image</strong>.</li>
+<li><strong>Limit image height to screen on desktop</strong></li>
+<li>On mobile, the gallery is a swipeable carousel with its own <strong>Show thumbnails</strong>, <strong>Visible thumbnails</strong>, <strong>Show arrows</strong> and <strong>Slide indicator</strong> settings.</li>
+</ul>
+<p>The gallery supports images, videos, YouTube and Vimeo links, and 3D models. When a customer chooses a variant, the gallery shows that variant&#39;s image.</p>
+<h4>Layout</h4>
+<ul>
+<li><strong>Sticky product info on desktop:</strong> the product details stay in view while customers scroll the gallery.</li>
+<li><strong>Sticky media on desktop:</strong> the gallery stays in view while customers scroll the details.</li>
+<li><strong>Show sticky add-to-cart bar:</strong> shows a slim add-to-cart bar after customers scroll past the buy buttons.</li>
+<li><strong>Collapsible tab style</strong></li>
+<li><strong>Show breadcrumbs</strong></li>
+</ul>
+<h4>Blocks</h4>
+<p>Add, remove and reorder these blocks to build the product details:</p>
+<ul>
+<li><strong>Badges:</strong> shows a Sale badge when a variant has a compare-at price, a New badge for products tagged <code>new</code>, and a Made to order badge for products tagged <code>made-to-order</code>.</li>
+<li><strong>Text:</strong> any text, for example a short label above the title.</li>
+<li><strong>Vendor</strong>, <strong>Title</strong> and <strong>Price</strong></li>
+<li><strong>Description:</strong> turn on <strong>Show as collapsible tab</strong> to tuck it away.</li>
+<li><strong>Short description:</strong> reads the <code>custom.short_description</code> metafield, or the <strong>Fallback text</strong>.</li>
+<li><strong>Variant picker:</strong> <strong>Style</strong> sets buttons or dropdowns. Options listed in <strong>Theme settings &gt; Color swatches</strong> always show as swatches. <strong>Options with square swatches</strong> suits fabric samples.</li>
+<li><strong>Buy buttons:</strong> <strong>Show quantity selector</strong>, <strong>Show price in button</strong>, <strong>Show dynamic checkout buttons</strong> (such as Shop Pay) and <strong>Show gift card recipient form</strong>.</li>
+<li><strong>Inventory status:</strong> shows when stock is low. Set the <strong>Low stock threshold</strong>.</li>
+<li><strong>Delivery and pickup:</strong> up to three lines with icons. Write <code>[dates]</code> to show an estimated delivery window, based on the <strong>Minimum business days</strong> and <strong>Maximum business days</strong> settings or the product&#39;s lead time metafields. Store pickup availability is shown here when you offer local pickup.</li>
+<li><strong>Highlights:</strong> three short points with icons.</li>
+<li><strong>Trust and payments:</strong> a short note with your accepted payment icons.</li>
+<li><strong>Pop-up drawer:</strong> a link that opens a side panel, for example a size guide. Pick a page or write the content.</li>
+<li><strong>Collapsible tab:</strong> extra information such as care or delivery. Use your own text or a page.</li>
+<li><strong>Dimensions:</strong> reads the <code>custom.dimensions_text</code> metafield.</li>
+<li><strong>Sample link:</strong> a link to order fabric or finish samples.</li>
+<li><strong>Complementary products:</strong> products that go well together. Set them in the <strong>Search &amp; Discovery</strong> app.</li>
+<li><strong>Share:</strong> Pinterest, Facebook and email.</li>
+<li><strong>Custom Liquid</strong> and <strong>app blocks</strong></li>
+</ul>
+<p>The Shop Pay Installments message appears under the price when Shop Pay Installments is available in your store.</p>
+<h3>Other product page sections</h3>
+<ul>
+<li><strong>Product dimensions:</strong> an illustrated size diagram with a cm and inch toggle. It reads the dimension metafields. Turn on <strong>Show when product has no dimensions</strong> to show the fallback text and image instead.</li>
+<li><strong>Image with list:</strong> materials and care, read from the materials metafield.</li>
+<li><strong>Product reviews:</strong> a rating summary from your review app, with the app&#39;s block or your own <strong>Review</strong> blocks. The section stays hidden until there is something to show. The button appears once you add a <strong>Button link</strong>.</li>
+<li><strong>Product recommendations:</strong> <strong>Type</strong> chooses <strong>Related products</strong> (picked automatically by Shopify) or <strong>Complementary products</strong> (set in the Search &amp; Discovery app).</li>
+<li><strong>Recently viewed</strong></li>
+</ul>
+<p>To use a different layout for some products, create a new product template in the theme editor, then assign it to products in Shopify admin.</p>
+</section>
+<section id="collection-and-search">
+<h2 class="page">Collection and search pages</h2>
+<h3>Collection page</h3>
+<p>Open the theme editor and choose <strong>Collections &gt; Default collection</strong>.</p>
+<h4>Banner</h4>
+<ul>
+<li><strong>Show collection image</strong> and <strong>Show collection description</strong></li>
+<li><strong>Show breadcrumbs</strong> and <strong>Show product count</strong></li>
+<li><strong>Sub-collection navigation:</strong> a menu of related collections shown as pills under the title. You can use the collection metafield <code>custom.subcollections</code> instead.</li>
+<li><strong>Alignment without image:</strong> <strong>Left</strong> or <strong>Center</strong>.</li>
+</ul>
+<h4>Product grid</h4>
+<ul>
+<li><strong>Products per page:</strong> 8 to 48.</li>
+<li><strong>Columns on desktop:</strong> 2 to 5. <strong>Columns on mobile:</strong> 1 or 2.</li>
+<li><strong>Show grid layout toggle:</strong> lets customers switch between larger and smaller cards.</li>
+<li><strong>Pagination:</strong> <strong>Load more button</strong> or <strong>Page numbers</strong>.</li>
+</ul>
+<p>Add <strong>Promotion card</strong> blocks to place an image with a message between products, for example to promote made-to-order pieces.</p>
+<h4>Filters and sorting</h4>
+<ul>
+<li><strong>Desktop filter layout:</strong> <strong>Sidebar</strong> or <strong>Drawer</strong>. On mobile, filters always open in a drawer.</li>
+<li><strong>Filters open by default:</strong> how many filter groups start open, from 0 to 6.</li>
+<li><strong>Enable sorting</strong></li>
+</ul>
+<p>Choose which filters to show with the free Shopify <strong>Search &amp; Discovery</strong> app. Elmstead supports filters by availability, price, product type, vendor, tags and variant options such as color. Color filters show as swatches.</p>
+<h3>Collections list page</h3>
+<p>The page at <code>/collections</code> that shows all your collections. Open <strong>Collections list</strong> in the theme editor. You can show every collection or pick some, set the <strong>Layout</strong> and <strong>Card style</strong>, and choose how to <strong>Sort collections</strong>. <strong>Collections per page</strong> sets how many appear before page numbers are added.</p>
+<h3>Search</h3>
+<h4>Search results page</h4>
+<ul>
+<li><strong>Heading before search:</strong> shown before a customer searches.</li>
+<li><strong>Popular searches:</strong> search terms shown as suggestions.</li>
+<li><strong>Show results by type:</strong> groups results into products, collections, articles and pages.</li>
+<li><strong>Collections heading</strong>, <strong>Collections</strong>, <strong>Products heading</strong> and <strong>Products from:</strong> what to show before a customer searches.</li>
+<li><strong>Results per page</strong>, columns, filters and sorting work as on the collection page.</li>
+</ul>
+<h4>Search suggestions</h4>
+<p>When <strong>Enable search suggestions</strong> is on in <strong>Theme settings &gt; Search</strong>, customers see matching products, collections, articles and pages as they type. Customers&#39; recent searches are saved on their own device.</p>
+</section>
+<section id="cart">
+<h2 class="page">Cart</h2>
+<p>Choose between a cart drawer and a cart page in <strong>Theme settings &gt; Cart &gt; Cart type</strong>.</p>
+<h3>Cart drawer</h3>
+<p>The drawer slides in from the side when a customer adds a product. It shows:</p>
+<ul>
+<li>each item with its image, options, price and quantity controls</li>
+<li>a progress bar toward free delivery, when <strong>Free delivery threshold</strong> is above 0</li>
+<li>&quot;Pairs well with&quot; products, from the <strong>Cart upsell collection</strong> or your whole catalog</li>
+<li>discounts, the subtotal and a checkout button</li>
+<li>an order note, when <strong>Enable order note</strong> is on</li>
+<li>payment icons, when <strong>Show payment icons in cart drawer</strong> is on</li>
+</ul>
+<h3>Cart page</h3>
+<p>Open the theme editor and choose <strong>Cart</strong> from the page selector.</p>
+<ul>
+<li><strong>Show vendor</strong></li>
+<li><strong>Show dynamic checkout buttons:</strong> shows buttons such as Shop Pay, Apple Pay and PayPal under the checkout button.</li>
+</ul>
+<p>The cart page supports discounts, subscriptions (selling plans), unit prices and order notes. When the cart is empty, it shows a message and a link back to your products.</p>
+<h3>Taxes and shipping</h3>
+<p>The cart shows whether taxes are included, based on your settings in <strong>Settings &gt; Taxes and duties</strong>. Shipping is calculated at checkout.</p>
+</section>
+<section id="blog-and-pages">
+<h2 class="page">Blog, pages and contact</h2>
+<h3>Blog</h3>
+<p>Open the theme editor and choose <strong>Blogs &gt; Default blog</strong>.</p>
+<ul>
+<li><strong>Feature the latest post:</strong> shows the newest post as a large card at the top.</li>
+<li><strong>Show tag filter:</strong> lets customers filter posts by tag. Add tags to your posts in Shopify admin.</li>
+<li><strong>Show author</strong></li>
+<li><strong>Posts per page</strong></li>
+</ul>
+<h3>Blog post</h3>
+<p>Open <strong>Blog posts &gt; Default blog post</strong>.</p>
+<ul>
+<li><strong>Show featured image</strong></li>
+<li><strong>Show author</strong></li>
+</ul>
+<p>Posts show the publish date, tags, share links and comments. Turn on comments in Shopify admin under <strong>Online Store &gt; Blog posts &gt; Manage blogs</strong>.</p>
+<h3>Pages</h3>
+<p>Every page uses the <strong>Page</strong> section by default. To build richer pages, create a page template in the theme editor (<strong>Pages &gt; Create template</strong>), add sections, then assign the template to a page in Shopify admin.</p>
+<p>These sections are designed for inner pages:</p>
+<ul>
+<li><strong>Page banner:</strong> a heading over a background image, with an optional button.</li>
+<li><strong>Story intro:</strong> a two-image layout with a heading, text, a rotating badge and a signature. Good for an About page.</li>
+<li><strong>FAQ:</strong> questions grouped under <strong>Topic heading</strong> blocks, with an optional search field. <strong>Add FAQ structured data for search engines</strong> helps your answers appear in search results.</li>
+<li><strong>Values</strong>, <strong>Stats</strong> and <strong>Timeline / process</strong></li>
+</ul>
+<h3>Contact page</h3>
+<p>The contact page uses the <strong>page.contact</strong> template. To use it, set the page&#39;s template to <strong>contact</strong> in Shopify admin.</p>
+<p>The <strong>Contact form</strong> section includes:</p>
+<ul>
+<li>a heading, text and a response time note</li>
+<li><strong>Topics</strong> that customers pick before writing</li>
+<li><strong>Show order number field</strong></li>
+<li>a <strong>Privacy note</strong> under the form</li>
+<li>an image with your address, opening hours and a &quot;Get directions&quot; link (from <strong>Map search</strong>)</li>
+<li><strong>Contact method</strong> blocks for email, phone, appointments and more</li>
+</ul>
+<p>Form messages are sent to your store&#39;s sender email, set in <strong>Settings &gt; Notifications</strong>.</p>
+<h3>Password page</h3>
+<p>When your store is password protected, customers see the password page. Edit it from <strong>Others &gt; Password</strong> in the page selector. It shows your logo, a message, and a newsletter signup.</p>
+<h3>404 page</h3>
+<p>The page customers see when a link is broken. It includes a search field and a link to all your products.</p>
+</section>
+<section id="faq">
+<h2 class="page">FAQ</h2>
+<h3>Why don&#39;t I see the photos from the demo store?</h3>
+<p>Demo store photos aren&#39;t included when you install a theme, because they belong to the demo store. Sections show placeholder images until you add your own. Shopify&#39;s free <a href="https://burst.shopify.com">Burst</a> library has royalty-free photos you can use.</p>
+<h3>How do I add filters to my collection pages?</h3>
+<p>Install Shopify&#39;s free <strong>Search &amp; Discovery</strong> app, then go to <strong>Filters</strong> in the app and add the filters you want. They appear on collection and search pages automatically.</p>
+<h3>How do I show color swatches?</h3>
+<p>Go to <strong>Theme settings &gt; Color swatches</strong>. In <strong>Options shown as swatches</strong>, list the option names (for example <code>Color, Wood</code>). In <strong>Swatch colors</strong>, add one line per value, such as <code>Smoked oak: #6B5440</code>. Swatch colors set in Shopify admin are used first.</p>
+<h3>Where do the product dimensions come from?</h3>
+<p>From product metafields such as <code>custom.width_cm</code>. See <a href="#metafields">product metafields</a> for the full list.</p>
+<h3>How do I show product reviews?</h3>
+<p>Install a review app that fills in Shopify&#39;s standard rating metafields, or add the app&#39;s block to the <strong>Product reviews</strong> section. The star rating under the product title uses <code>reviews.rating</code> and <code>reviews.rating_count</code>.</p>
+<h3>How do I change the &quot;Made to order&quot; or delivery dates?</h3>
+<p>In the product page&#39;s <strong>Delivery and pickup</strong> block, set <strong>Minimum business days</strong> and <strong>Maximum business days</strong>. To set dates per product, use the <code>custom.lead_time_min</code> and <code>custom.lead_time_max</code> metafields.</p>
+<h3>How do I make the header sit over my slideshow?</h3>
+<p>In the <strong>Header</strong> section, set <strong>Show over first section</strong> to <strong>Home page only</strong> or <strong>All pages</strong>. Then choose the <strong>Text and icons when transparent</strong> color, and add a light logo in <strong>Logo when transparent</strong> if needed.</p>
+<h3>How do I turn off animations?</h3>
+<p>Go to <strong>Theme settings &gt; Animations</strong> and turn off the animations you don&#39;t want. Elmstead also turns animations off for customers who&#39;ve asked their device to reduce motion.</p>
+<h3>How do I sell gift cards?</h3>
+<p>Go to <strong>Products &gt; Gift cards</strong> in Shopify admin and add a gift card product. On the product page, the <strong>Buy buttons</strong> block shows a form so customers can send the gift card to someone by email.</p>
+<h3>Can I show prices in more than one currency?</h3>
+<p>Yes. Add countries in <strong>Settings &gt; Markets</strong>, then turn on <strong>Show country/region selector</strong> in the footer. To show the currency code next to prices, turn on <strong>Theme settings &gt; Currency format &gt; Show currency codes</strong>.</p>
+<h3>How do I add an app?</h3>
+<p>Install the app, then in the theme editor select <strong>Add section</strong> &gt; <strong>Apps</strong>, or add the app&#39;s block to the product page.</p>
+<h3>Can I edit the theme code?</h3>
+<p>Yes, but duplicate the theme first, and keep in mind that support doesn&#39;t cover custom code and edited themes can&#39;t be updated automatically. For larger changes, we recommend hiring a <a href="https://www.shopify.com/partners/directory">Shopify Partner</a>.</p>
+<h3>My question isn&#39;t here</h3>
+<p><a href="#support">Contact support</a>. We reply within two business days.</p>
+</section>
+<section id="support">
+<h2 class="page">Get support</h2>
+<p>We&#39;re happy to help with questions about Elmstead&#39;s settings and features, and to fix anything that isn&#39;t working as described in this guide.</p>
+<p><strong>Contact form:</strong> <a href="support.html">Open the support form</a></p>
+<p>We reply within two business days, Monday to Friday.</p>
+<h3>To help us answer quickly</h3>
+<ul>
+<li>Include your store URL, for example <code>yourstore.myshopify.com</code>.</li>
+<li>Describe the problem and the page where it happens.</li>
+<li>Attach screenshots if you can, up to 10 MB in total.</li>
+<li>Tell us if the theme&#39;s code has been edited.</li>
+</ul>
+<h3>What support covers</h3>
+<ul>
+<li>Questions about theme settings and sections</li>
+<li>Bugs in the theme</li>
+</ul>
+<h3>What support doesn&#39;t cover</h3>
+<ul>
+<li>Changes to the theme code, or problems caused by edited code</li>
+<li>Apps and their settings. Contact the app developer.</li>
+<li>Store setup outside the theme, such as payments, shipping or domains. Contact <a href="https://help.shopify.com">Shopify Support</a>.</li>
+</ul>
+<p>For custom changes, we recommend hiring a <a href="https://www.shopify.com/partners/directory">Shopify Partner</a>.</p>
+</section></main></div>
+</body>
+</html>
